@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asas do Brasil | Aviação, Santos Dumont e Formação de Pilotos</title>
+  <meta name="description" content="Da história de Santos Dumont à formação de pilotos no Brasil: ANAC, NAV Brasil, PP, PC, INVA, concursos, custos e salários.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#8f1d1d">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+
+  <!-- ========== TELA INICIAL: PERGAMINHO ========== -->
+  <section id="abertura" class="pergaminho-intro">
+    <div class="folha">
+      <div class="moldura-floral" aria-hidden="true"></div>
+
+      <header class="folha-topo">
+        <p class="subtitulo">Anno MCMVI · Paris</p>
+        <h1>Asas do Brasil</h1>
+        <p class="lema">"O homem que deu asas ao mundo"</p>
+      </header>
+
+      <article class="folha-texto">
+        <p>
+          Em <strong>23 de outubro de 1906</strong>, no campo de Bagatelle, em Paris, o brasileiro
+          <strong>Alberto Santos Dumont</strong> decolou com o <em>14-Bis</em> diante de testemunhas
+          e de um comitê oficial, num voo que entrou para a história da aviação.
+          Em <strong>12 de novembro</strong> do mesmo ano, ele voou mais de 200 metros e
+          conquistou o recorde reconhecido pelo Aéro-Club de France.
+        </p>
+        <p>
+          Nascido em Palmira, Minas Gerais, em 1873, Dumont dedicou a vida aos balões,
+          dirigíveis e aeroplanos, e abriu caminho para todos que hoje sonham em pilotar.
+        </p>
+        <p>
+          Hoje, esse sonho passa por <strong>formação, licenças e regulamentação</strong>.
+          Abra o pergaminho e conheça o caminho.
+        </p>
+      </article>
+
+      <button id="btn-abrir" class="selo-cera" type="button" aria-label="Abrir o pergaminho e ver as informações">
+        <span>Abrir</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========== SITE PRINCIPAL ========== -->
+  <div id="progresso" class="progresso" aria-hidden="true"></div>
+
+  <main id="site" class="site oculto">
+
+    <header class="site-topo">
+      <h2>Asas do Brasil</h2>
+
+      <!-- busca global -->
+      <div class="busca">
+        <label for="busca-input" class="sr-only">Buscar em todo o site</label>
+        <input id="busca-input" type="search" placeholder="Buscar: PP, NAV Brasil, salário, CMA, concurso…  (atalho: /)" autocomplete="off">
+        <ul id="busca-res" class="busca-res" hidden></ul>
+      </div>
+
+      <!-- navegação em dois níveis: grupos e abas do grupo -->
+      <nav class="grupos" role="tablist" aria-label="Áreas do site">
+        <button type="button" class="grupo ativo" data-grupo="inicio"><span aria-hidden="true">🏠</span>Início</button>
+        <button type="button" class="grupo" data-grupo="planejar"><span aria-hidden="true">🧭</span>Planejar</button>
+        <button type="button" class="grupo" data-grupo="praticar"><span aria-hidden="true">🛠️</span>Praticar</button>
+        <button type="button" class="grupo" data-grupo="formacao"><span aria-hidden="true">🎓</span>Formação</button>
+        <button type="button" class="grupo" data-grupo="orgaos"><span aria-hidden="true">🏛️</span>Órgãos e concursos</button>
+        <button type="button" class="grupo" data-grupo="cultura"><span aria-hidden="true">📚</span>Cultura</button>
+      </nav>
+      <nav class="abas" id="sub-abas" role="tablist" aria-label="Seções da área" hidden>
+        <button class="aba destaque" role="tab" data-alvo="estudo" aria-selected="false">★ Plano de estudo</button>
+        <button class="aba destaque" role="tab" data-alvo="fluxo" aria-selected="false">★ Fluxograma</button>
+        <button class="aba" role="tab" data-alvo="carreira" aria-selected="false">Carreira e salários</button>
+        <button class="aba" role="tab" data-alvo="investimento" aria-selected="false">Investimento</button>
+        <button class="aba novo" role="tab" data-alvo="treino" aria-selected="false">Treino de questões</button>
+        <button class="aba novo" role="tab" data-alvo="hangar" aria-selected="false">Hangar do piloto</button>
+        <button class="aba novo" role="tab" data-alvo="planejador" aria-selected="false">Planejador de voo</button>
+        <button class="aba novo" role="tab" data-alvo="fraseologia" aria-selected="false">Fraseologia</button>
+        <button class="aba novo" role="tab" data-alvo="diario" aria-selected="false">Diário de bordo</button>
+        <button class="aba" role="tab" data-alvo="pp" aria-selected="false">Piloto Privado (PP)</button>
+        <button class="aba" role="tab" data-alvo="pc" aria-selected="false">Piloto Comercial (PC)</button>
+        <button class="aba" role="tab" data-alvo="inva" aria-selected="false">INVA</button>
+        <button class="aba" role="tab" data-alvo="cavag" aria-selected="false">CAVAG</button>
+        <button class="aba" role="tab" data-alvo="habilitacoes" aria-selected="false">Habilitações</button>
+        <button class="aba novo" role="tab" data-alvo="mapa" aria-selected="false">Mapa de escolas</button>
+        <button class="aba" role="tab" data-alvo="anac" aria-selected="false">ANAC</button>
+        <button class="aba" role="tab" data-alvo="nav" aria-selected="false">NAV Brasil</button>
+        <button class="aba" role="tab" data-alvo="concurso" aria-selected="false">Concursos</button>
+        <button class="aba" role="tab" data-alvo="dumont" aria-selected="false">Santos Dumont</button>
+        <button class="aba" role="tab" data-alvo="glossario" aria-selected="false">Glossário</button>
+      </nav>
+    </header>
+
+    <!-- ---------- INÍCIO ---------- -->
+    <section id="inicio" class="painel ativo" role="tabpanel">
+      <div class="inicio-hero">
+        <h3>Bem-vindo a bordo</h3>
+        <p>Tudo sobre a aviação civil brasileira em um só lugar: <strong>ANAC</strong>, <strong>NAV Brasil</strong>, formação de piloto (PP, PC, INVA, CAVAG), concursos, salários, quanto investir e como estudar. Escolha uma trilha abaixo ou use o mapa do site.</p>
+        <div id="continuar" class="continuar" hidden></div>
+      </div>
+
+      <h4 class="subtitulo-painel">Por onde começar?</h4>
+      <div class="trilhas">
+        <article class="trilha">
+          <h5><span aria-hidden="true">✈️</span> Quero ser piloto</h5>
+          <ol>
+            <li><button type="button" data-ir="carreira">Ver carreiras e salários</button></li>
+            <li><button type="button" data-ir="investimento">Calcular quanto investir</button></li>
+            <li><button type="button" data-ir="mapa">Achar escola ou aeroclube no mapa</button></li>
+            <li><button type="button" data-ir="pp">Piloto Privado (PP)</button></li>
+            <li><button type="button" data-ir="pc">Piloto Comercial (PC)</button></li>
+            <li><button type="button" data-ir="diario">Registrar minhas horas</button></li>
+          </ol>
+        </article>
+        <article class="trilha">
+          <h5><span aria-hidden="true">🏛️</span> Quero passar em concurso</h5>
+          <ol>
+            <li><button type="button" data-ir="concurso">Cargos, salários e editais</button></li>
+            <li><button type="button" data-ir="anac">Conhecer a ANAC</button></li>
+            <li><button type="button" data-ir="nav">Conhecer a NAV Brasil</button></li>
+            <li><button type="button" data-ir="estudo">Montar meu plano de estudo</button></li>
+            <li><button type="button" data-ir="treino">Treinar com questões</button></li>
+          </ol>
+        </article>
+        <article class="trilha">
+          <h5><span aria-hidden="true">📚</span> Já estou estudando</h5>
+          <ol>
+            <li><button type="button" data-ir="estudo">Abrir meu plano semanal</button></li>
+            <li><button type="button" data-ir="treino">Fazer um simulado</button></li>
+            <li><button type="button" data-ir="hangar">Usar o Hangar do piloto</button></li>
+            <li><button type="button" data-ir="planejador">Planejar um voo (navlog)</button></li>
+            <li><button type="button" data-ir="fraseologia">Treinar fraseologia</button></li>
+            <li><button type="button" data-ir="fluxo">Corrigir a rota no fluxograma</button></li>
+            <li><button type="button" data-ir="glossario">Tirar dúvida de sigla</button></li>
+          </ol>
+        </article>
+      </div>
+
+      <h4 class="subtitulo-painel">Mapa do site</h4>
+      <div class="mapa-site">
+        <article><h5>🧭 Planejar</h5><p>Monte o caminho e acompanhe o plano.</p>
+          <div class="chips"><button type="button" data-ir="estudo">Plano de estudo</button><button type="button" data-ir="fluxo">Fluxograma</button><button type="button" data-ir="carreira">Carreira e salários</button><button type="button" data-ir="investimento">Investimento</button></div></article>
+        <article><h5>🛠️ Praticar</h5><p>Treine, calcule e registre seus voos.</p>
+          <div class="chips"><button type="button" data-ir="treino">Treino de questões</button><button type="button" data-ir="hangar">Hangar do piloto</button><button type="button" data-ir="planejador">Planejador de voo</button><button type="button" data-ir="fraseologia">Fraseologia</button><button type="button" data-ir="diario">Diário de bordo</button></div></article>
+        <article><h5>🎓 Formação</h5><p>Licenças, cursos e habilitações.</p>
+          <div class="chips"><button type="button" data-ir="pp">PP</button><button type="button" data-ir="pc">PC</button><button type="button" data-ir="inva">INVA</button><button type="button" data-ir="cavag">CAVAG</button><button type="button" data-ir="habilitacoes">Habilitações</button><button type="button" data-ir="mapa">Mapa de escolas</button></div></article>
+        <article><h5>🏛️ Órgãos e concursos</h5><p>Quem regula e como entrar.</p>
+          <div class="chips"><button type="button" data-ir="anac">ANAC</button><button type="button" data-ir="nav">NAV Brasil</button><button type="button" data-ir="concurso">Concursos</button></div></article>
+        <article><h5>📚 Cultura</h5><p>História e vocabulário.</p>
+          <div class="chips"><button type="button" data-ir="dumont">Santos Dumont</button><button type="button" data-ir="glossario">Glossário</button></div></article>
+      </div>
+
+      <div id="instalar-box" class="instalar-box" hidden></div>
+
+      <h4 class="subtitulo-painel">O site em números</h4>
+      <div class="numeros no-papel">
+        <button class="numero" data-d="inv-total"><b>R$ <span data-contar="150">0</span>–400 mil</b><span>investimento até copiloto</span></button>
+        <button class="numero" data-d="lic-pla"><b><span data-contar="1500">0</span> h</b><span>para o PLA</span></button>
+        <button class="numero" data-d="nav-concurso"><b><span data-contar="858">0</span></b><span>vagas NAV Brasil 2026</span></button>
+        <button class="numero" data-d="conc-pedido2026"><b><span data-contar="169">0</span></b><span>vagas pedidas à ANAC</span></button>
+        <button class="numero" data-d="conc-especialista"><b>R$ <span data-contar="16413">0</span></b><span>Especialista ANAC</span></button>
+      </div>
+    </section>
+
+    <!-- ---------- PLANO DE ESTUDO (destaque) ---------- -->
+    <section id="estudo" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Área em destaque</span>
+        <h3>Plano de estudo completo</h3>
+        <p>Escolha a prova, diga quantas horas por semana você tem (ou a data da prova) e receba um cronograma semana a semana, com
+        matérias, metas de questões, revisões e simulados. Marque cada semana concluída: o progresso fica salvo neste navegador.</p>
+      </div>
+
+      <div class="alvos" id="est-alvos" role="tablist" aria-label="Escolha a prova"></div>
+
+      <form id="est-ctrl" class="est-ctrl" autocomplete="off">
+        <label>Horas de estudo por semana
+          <select id="est-horas">
+            <option value="5">5 h</option><option value="8">8 h</option><option value="10">10 h</option>
+            <option value="12">12 h</option><option value="15">15 h</option><option value="20">20 h</option><option value="30">30 h</option>
+          </select>
+        </label>
+        <label>Semanas de preparo
+          <select id="est-semanas">
+            <option value="8">8</option><option value="12">12</option><option value="16">16</option>
+            <option value="20">20</option><option value="24">24</option><option value="32">32</option><option value="40">40</option>
+          </select>
+        </label>
+        <label>Início do plano
+          <input type="date" id="est-inicio">
+        </label>
+        <label>Data da prova (opcional)
+          <input type="date" id="est-prova">
+        </label>
+      </form>
+      <p class="legenda" id="est-aviso-data"></p>
+
+      <div id="est-resumo"></div>
+      <div id="est-progresso"></div>
+      <div id="est-semanas-tab" class="est-semanas"></div>
+
+      <div class="est-acoes">
+        <button type="button" class="btn-peq" id="est-imprimir">Imprimir ou salvar em PDF</button>
+        <button type="button" class="btn-peq" id="est-copiar">Copiar plano (texto)</button>
+        <button type="button" class="btn-peq" id="est-limpar">Zerar marcações</button>
+      </div>
+
+      <h4 class="subtitulo-painel">Método, matérias e materiais</h4>
+      <div class="cartoes" data-cards="est-metodo,est-rotina,est-revisao,est-simulados,est-errolog,est-descanso,mat-pp,mat-pc,mat-anac,mat-nav,est-recursos,est-diaprova"></div>
+    </section>
+
+    <!-- ---------- FLUXOGRAMA (destaque) ---------- -->
+    <section id="fluxo" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Área em destaque</span>
+        <h3>Fluxograma de decisões</h3>
+        <p><strong>O objetivo é fixo; o caminho se ajusta.</strong> Siga as vias, decida em cada losango e, se desviar, use as caixas vermelhas
+        tracejadas para voltar ao trilho. <strong>Clique em qualquer caixa</strong> para ver o que fazer e marque “Estou aqui”.</p>
+      </div>
+
+      <div class="fluxo-tabs" id="fluxo-tabs" role="tablist" aria-label="Escolha o fluxograma"></div>
+
+      <div class="fluxo-barra">
+        <div class="legenda-flx">
+          <span><i class="lg-obj"></i>Objetivo fixo</span>
+          <span><i class="lg-acao"></i>Ação</span>
+          <span><i class="lg-dec"></i>Decisão</span>
+          <span><i class="lg-corr"></i>Correção de rota</span>
+          <span><i class="lg-chk"></i>Checkpoint</span>
+          <span><i class="lg-fim"></i>Meta atingida</span>
+        </div>
+        <div class="zoom">
+          <button type="button" class="btn-peq" id="fz-menos" aria-label="Diminuir">−</button>
+          <button type="button" class="btn-peq" id="fz-ajusta">Ajustar</button>
+          <button type="button" class="btn-peq" id="fz-mais" aria-label="Aumentar">+</button>
+        </div>
+      </div>
+
+      <div class="fluxo-area">
+        <div id="fluxo-svg" class="fluxo-svg" tabindex="0" aria-label="Fluxograma interativo"></div>
+        <aside id="fluxo-info" class="fluxo-info" aria-live="polite"></aside>
+      </div>
+
+      <div class="cartoes" data-cards="flx-regras,flx-desvios,flx-checkpoints,est-metodo,est-descanso"></div>
+    </section>
+
+    <!-- ---------- TREINO DE QUESTÕES ---------- -->
+    <section id="treino" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Treino de questões</h3>
+        <p>Resolva questões de Regulamentos, Teoria de voo, Meteorologia, Navegação, Português, Raciocínio lógico, Inglês e mais. Escolha o
+        <strong>treino livre</strong> (explicação na hora) ou o <strong>simulado cronometrado</strong>. Os erros vão para o seu caderno, para refazer depois.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona o Treino de questões</summary>
+        <ol>
+          <li><b>Questão do dia:</b> uma questão nova por dia, igual para todos. Responder conta para a sua sequência de dias seguidos.</li>
+          <li><b>Monte o treino:</b> escolha o modo, marque as áreas (Piloto ou Concursos) e a quantidade.</li>
+          <li><b>Treino livre:</b> você responde e vê na hora se acertou, com a explicação. Atalhos: 1–4 ou A–D.</li>
+          <li><b>Simulado cronometrado:</b> sem ajuda, 90 segundos por questão. Dá para voltar e trocar respostas pelo mapa de números. O resultado vem no final.</li>
+          <li><b>Caderno de erros:</b> toda questão errada vai para o caderno e sai quando você acerta. Use "Refazer meus erros".</li>
+          <li><b>Desempenho:</b> barras por área (verde 70% ou mais). Tudo fica salvo só neste navegador.</li>
+        </ol></details>
+      <div id="tr-app"></div>
+    </section>
+
+    <!-- ---------- HANGAR DO PILOTO ---------- -->
+    <section id="hangar" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Hangar do piloto</h3>
+        <p>Ferramentas de bancada para quem estuda aviação: <strong>triângulo de vento</strong> com desenho, <strong>vento de pista</strong>, <strong>altitude-densidade</strong>,
+        combustível, conversores, ponto de descida e um <strong>decodificador de METAR</strong> que traduz o código para o português.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona o Hangar do piloto</summary>
+        <ol>
+          <li><b>Triângulo de vento:</b> informe rota, velocidade e vento. Ele mostra a proa a voar, a correção de deriva e a velocidade no solo.</li>
+          <li><b>Vento de pista:</b> separa o vento em componente de proa/cauda e de través, e compara com o seu limite.</li>
+          <li><b>Altitude-densidade:</b> mostra o quanto o calor e a altitude pioram o desempenho.</li>
+          <li><b>Combustível e tempo:</b> tempo de voo, combustível com reserva e autonomia.</li>
+          <li><b>Conversores:</b> digite de um lado e o outro muda na hora.</li>
+          <li><b>Descida e hora Z:</b> onde começar a descer e conversão de hora Z para Brasília.</li>
+          <li><b>METAR:</b> cole o código e leia em português, com a categoria VFR/MVFR/IFR/LIFR.</li>
+        </ol></details>
+      <div id="hg-app"></div>
+      <p class="aviso">Ferramentas educativas. Para planejar e decidir um voo real, use as cartas, o manual da aeronave, o briefing oficial e o julgamento do piloto em comando.</p>
+    </section>
+
+    <!-- ---------- MAPA ---------- -->
+    <section id="mapa" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Mapa de aeródromos e escolas</h3>
+        <p>Um mapa do Brasil <strong>que funciona sem internet</strong> com os principais aeródromos públicos e uma lista de <strong>aeroclubes e escolas de aviação</strong>. Busque por ICAO ou cidade, filtre por estado, veja elevação e coordenadas e descubra as escolas mais próximas de você.</p>
+      </div>
+      <details class="como-funciona"><summary>Como usar o mapa</summary>
+        <ol>
+          <li><b>Arraste</b> para mover e use a <b>roda do mouse</b> (ou os botões + e −, ou o gesto de pinça no celular) para aproximar.</li>
+          <li><b>Losangos</b> são escolas e aeroclubes; <b>bolinhas</b> são aeródromos. Clique em um ponto para ver os detalhes.</li>
+          <li>Use a <b>busca</b> e o <b>filtro de estado</b>. A lista ao lado acompanha o filtro.</li>
+          <li><b>Perto de mim</b> pede sua localização (só no seu navegador) e mostra as 5 escolas mais próximas da lista.</li>
+          <li>Em qualquer aeródromo, os botões <b>origem/destino</b> mandam o ponto direto para o Planejador de voo.</li>
+        </ol></details>
+      <div id="mp-app"></div>
+      <p class="aviso"><b>Lista não exaustiva.</b> As escolas foram reunidas de fontes públicas (algumas de anos anteriores) e podem ter fechado, mudado de local ou não oferecer o curso que você procura. <b>Confirme com a escola e na consulta oficial de escolas da ANAC</b> antes de qualquer decisão. Em 2026 a Febraero alertou que cerca de 25 aeroclubes enfrentam risco de despejo.</p>
+      <details class="como-funciona"><summary>Créditos dos dados</summary>
+        <ul><li>Aeródromos: base aberta <b>airportsdata</b> (derivada do OurAirports, domínio público). Altitudes em pés.</li>
+        <li>Contorno do Brasil e países vizinhos: <b>Natural Earth</b> (domínio público), via pacote world-atlas.</li>
+        <li>Escolas e aeroclubes: fontes citadas em cada cartão (sindicato dos aeronautas, federação de planadores, artigos acadêmicos e diretório PoiData).</li></ul></details>
+    </section>
+
+    <!-- ---------- FRASEOLOGIA ---------- -->
+    <section id="fraseologia" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Treinador de fraseologia</h3>
+        <p>Aprenda a falar no rádio como piloto: <strong>alfabeto fonético</strong>, leitura de <strong>números</strong>, <strong>respostas ao controlador</strong> (readback), <strong>termos</strong> essenciais e como montar uma chamada. Com voz sintetizada, placar e sequência de acertos.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary>
+        <ol>
+          <li><b>Alfabeto:</b> cartões com áudio e dois treinos (palavra da letra e soletrar uma matrícula).</li>
+          <li><b>Números:</b> veja como cada dígito é falado e treine com frequências, proas, QNH e códigos de transponder.</li>
+          <li><b>Responda ao ATC:</b> o controlador dá uma instrução e você escolhe a resposta correta. Cada questão explica o porquê.</li>
+          <li><b>Termos:</b> cartões que viram, com marcação “revisar”.</li>
+          <li><b>Montar a chamada:</b> gera uma chamada inicial pronta para treinar em voz alta.</li>
+        </ol></details>
+      <div id="fr-app"></div>
+      <p class="aviso">Conteúdo educativo baseado na fraseologia padrão da OACI, em inglês. No Brasil também existe a fraseologia em português e procedimentos locais: no voo real, siga o que a ANAC, o DECEA e o seu instrutor determinam. O áudio usa a voz do seu navegador e pode soar diferente de um rádio real.</p>
+    </section>
+
+    <!-- ---------- PLANEJADOR ---------- -->
+    <section id="planejador" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Planejador de voo (navlog)</h3>
+        <p>Escolha <strong>origem, destino e escalas</strong> entre aeródromos reais e receba um navlog completo: distância, rumo, <strong>correção de deriva</strong>, proa magnética, velocidade no solo, tempo, <strong>combustível com reserva</strong>, horário de pouso (Brasília e Z), altitude-densidade e a rota desenhada no mapa. Dá para imprimir.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary>
+        <ol>
+          <li>Digite o ICAO dos pontos (ex.: SBBI, SSZW). A lista sugere nomes e cidades.</li>
+          <li>Informe a velocidade verdadeira e o consumo do <b>manual da sua aeronave</b>.</li>
+          <li>Coloque o vento e a variação magnética (no Brasil quase sempre <b>oeste</b>, valor negativo). Consulte a carta para o valor da sua região.</li>
+          <li>O cálculo é refeito a cada mudança. Use “Imprimir navlog” para levar a folha no voo de treino.</li>
+        </ol></details>
+      <div id="pl-app"></div>
+    </section>
+
+    <!-- ---------- DIÁRIO DE BORDO ---------- -->
+    <section id="diario" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Diário de bordo</h3>
+        <p>Seu <strong>logbook digital</strong>: registre cada voo, veja suas horas por tipo, acompanhe as metas de PP, PC, CAVAG e PLA, descubra <strong>quando você deve chegar lá</strong> no seu ritmo e quanto ainda vai gastar. Tudo fica salvo só neste navegador, com backup para baixar.</p>
+      </div>
+      <div id="dg-app"></div>
+      <p class="aviso">Este diário é um apoio de estudo e organização. <strong>Não substitui o livro de registro oficial</strong> da sua escola ou o exigido pela ANAC. As metas são valores de referência editáveis: confirme os requisitos no RBAC 61 e com a sua escola.</p>
+    </section>
+
+    <!-- ---------- ANAC ---------- -->
+    <section id="anac" class="painel" role="tabpanel" hidden>
+      <h3>ANAC · Agência Nacional de Aviação Civil</h3>
+      <p>
+        Autarquia especial criada pela <strong>Lei nº 11.182/2005</strong>, responsável por regular e fiscalizar a aviação civil
+        no Brasil. <strong>Clique em qualquer cartão</strong> para abrir a página completa daquele assunto.
+      </p>
+      <div class="cartoes" data-cards="anac-oque,anac-estrutura,anac-seguranca,anac-certificacao,anac-licencas,anac-taxas,anac-economica,anac-passageiro,anac-rab,anac-rbac,rbac-61,rbac-67,rbac-91,rbac-141,anac-nav-vs"></div>
+      <p class="aviso">Os requisitos mudam com atualizações dos regulamentos. Confirme sempre no site oficial da ANAC (gov.br/anac) antes de se matricular ou pagar.</p>
+    </section>
+
+    <!-- ---------- NAV BRASIL ---------- -->
+    <section id="nav" class="painel" role="tabpanel" hidden>
+      <h3>NAV Brasil · Navegação aérea e controladores</h3>
+      <p>Empresa pública criada em 2021 que contrata os controladores de tráfego aéreo civis, exclusivamente por concurso.</p>
+      <div class="cartoes" data-cards="nav-oque,nav-ctr,nav-cargos,nav-concurso,nav-salario,nav-beneficios,anac-nav-vs,cam-militar"></div>
+    </section>
+
+    <!-- ---------- CONCURSOS ---------- -->
+    <section id="concurso" class="painel" role="tabpanel" hidden>
+      <h3>Concursos · ANAC e NAV Brasil</h3>
+
+      <p class="situacao">
+        <strong>Situação:</strong> o último concurso da ANAC com edital foi o <strong>CNU 2025</strong> (Bloco 9, banca FGV),
+        com 70 vagas para Técnico em Regulação de Aviação Civil. A ANAC pediu ao Ministério da Gestão <strong>169 vagas</strong>
+        (62 de nível médio e 107 de nível superior). Nas fontes que localizei, esse pedido ainda não tinha autorização nem edital.
+        A NAV Brasil abriu edital em 2026 com <strong>858 oportunidades</strong>. Clique nas linhas ou nos cartões para ver tudo.
+      </p>
+
+      <div class="tabela-rolagem">
+        <table class="tabela">
+          <thead>
+            <tr><th>Cargo (ANAC)</th><th>Nível</th><th>Remuneração inicial</th><th>Situação</th></tr>
+          </thead>
+          <tbody>
+            <tr class="linha-click" data-d="conc-tec-adm" tabindex="0">
+              <td><strong>Técnico Administrativo</strong></td><td>Médio</td>
+              <td>R$ 7.648,17 <small>(tabela pós-2024)</small><br>R$ 8.260,02 <small>(previsto no pedido de 2026)</small></td>
+              <td>62 vagas no pedido de 2026</td>
+            </tr>
+            <tr class="linha-click" data-d="conc-tec-reg" tabindex="0">
+              <td><strong>Técnico em Regulação de Aviação Civil</strong></td><td>Médio</td>
+              <td>R$ 8.053,32 <small>(edital CNU 2025)</small><br>até R$ 14.543,18 no fim da carreira</td>
+              <td>70 vagas no CNU 2025</td>
+            </tr>
+            <tr class="linha-click" data-d="conc-analista" tabindex="0">
+              <td><strong>Analista Administrativo</strong></td><td>Superior</td>
+              <td>R$ 15.050,25 <small>(tabela pós-2024)</small><br>R$ 16.254,27 <small>(previsto no pedido de 2026)</small></td>
+              <td>107 vagas no pedido de 2026</td>
+            </tr>
+            <tr class="linha-click" data-d="conc-especialista" tabindex="0">
+              <td><strong>Especialista em Regulação de Aviação Civil</strong></td><td>Superior</td>
+              <td>R$ 16.413,35 <small>(último edital, 2023, Cebraspe)</small></td>
+              <td>Último edital em 2023</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="destaque">
+        <h4>Para quem é piloto</h4>
+        <p>
+          A área 1 do cargo de <strong>Especialista em Regulação de Aviação Civil</strong> pede diploma de nível superior
+          em qualquer área mais licença de <strong>Piloto Comercial</strong> ou <strong>Piloto de Linha Aérea</strong>
+          (avião ou helicóptero) emitida ou convalidada pela ANAC.
+        </p>
+      </div>
+
+      <div class="cartoes" data-cards="conc-situacao,conc-cnu2025,conc-pedido2026,conc-tec-adm,conc-tec-reg,conc-analista,conc-especialista,nav-concurso,conc-estudo"></div>
+
+      <p class="aviso">
+        As fontes divergem em alguns valores (ex.: Técnico em Regulação: R$ 8.053,32 no edital; R$ 8.697,59 em matérias que citam o valor atualizado).
+        Os valores do pedido de 2026 são previsões. O que vale é o edital oficial.
+      </p>
+    </section>
+
+    <!-- ---------- PP ---------- -->
+    <section id="pp" class="painel" role="tabpanel" hidden>
+      <h3>PP · Piloto Privado</h3>
+      <p>Primeira licença da carreira: permite voar por lazer ou uso próprio, sem remuneração.</p>
+      <div class="cartoes" data-cards="pp-requisitos,pp-etapas,pp-custos,pp-teoria,pp-pratica,pp-privilegios,pp-dicas"></div>
+    </section>
+
+    <!-- ---------- PC ---------- -->
+    <section id="pc" class="painel" role="tabpanel" hidden>
+      <h3>PC · Piloto Comercial</h3>
+      <p>Permite atuar profissionalmente como piloto, com remuneração. É o caminho para a carreira.</p>
+      <div class="cartoes" data-cards="pc-requisitos,pc-etapas,pc-custos,pc-privilegios,pc-carreira"></div>
+    </section>
+
+    <!-- ---------- INVA ---------- -->
+    <section id="inva" class="painel" role="tabpanel" hidden>
+      <h3>INVA · Instrutor de Voo Avião</h3>
+      <p>Habilitação para formar novos pilotos em aeroclubes e escolas de aviação.</p>
+      <div class="cartoes" data-cards="inva-requisitos,inva-carreira,inva-horas"></div>
+    </section>
+
+    <!-- ---------- CAVAG ---------- -->
+    <section id="cavag" class="painel" role="tabpanel" hidden>
+      <h3>CAVAG · Curso de Aviação Agrícola</h3>
+      <p>O curso exigido para se tornar <strong>piloto agrícola</strong> (habilitação PAGA). Pede cerca de 370 horas de voo para entrar e leva à habilitação com 400 horas no total.</p>
+      <div class="cartoes" data-cards="cavag-info,cavag-requisitos,cavag-caminho,cavag-etapas,cavag-habilitacao,cavag-custos,cavag-mercado,cavag-estudo"></div>
+    </section>
+
+    <!-- ---------- HABILITAÇÕES ---------- -->
+    <section id="habilitacoes" class="painel" role="tabpanel" hidden>
+      <h3>Habilitações, CMA e inglês</h3>
+      <p>O que você soma à licença para trabalhar em linha aérea e aviação executiva.</p>
+      <div class="cartoes" data-cards="lic-ifr,lic-mlte,lic-pla,lic-cma,lic-ingles"></div>
+    </section>
+
+    <!-- ---------- CARREIRA ---------- -->
+    <section id="carreira" class="painel" role="tabpanel" hidden>
+      <h3>Carreira e salários</h3>
+      <p>Faixas mensais brutas, de fontes diferentes. <strong>Passe o mouse ou toque nas barras</strong> e clique para abrir os detalhes.</p>
+
+      <div class="filtros" id="sal-filtros" role="group" aria-label="Filtrar por grupo"></div>
+      <div class="ordena">
+        Ordenar por:
+        <button type="button" class="chip ativo" data-ord="min">Menor salário</button>
+        <button type="button" class="chip" data-ord="max">Maior salário</button>
+        <button type="button" class="chip" data-ord="n">Nome</button>
+      </div>
+      <div id="sal-grafico" class="sal-grafico" aria-live="polite"></div>
+      <p class="legenda">Escala: R$ 0 a R$ 70.000 por mês. Pontos indicam valor único (piso ou valor de edital).</p>
+
+      <div class="cartoes" data-cards="car-instrutor,car-taxi,car-agricola,car-executiva,car-offshore,car-regional,car-linha,car-comandante,car-tempo,cam-cadete,cam-militar"></div>
+
+      <h4 class="subtitulo-painel">Qual caminho combina com você?</h4>
+      <div id="quiz" class="quiz"></div>
+
+      <h4 class="subtitulo-painel">Meu plano de voo</h4>
+      <div id="plano" class="plano"></div>
+
+      <p class="aviso">Estimativas de portais, blogs e reportagens (inclusive Glassdoor). Não são valores oficiais das empresas. Contrato, escala, empresa e região mudam tudo.</p>
+    </section>
+
+    <!-- ---------- INVESTIMENTO ---------- -->
+    <section id="investimento" class="painel" role="tabpanel" hidden>
+      <h3>Investimento · quanto, como e em quê</h3>
+      <p>Simule o custo da formação, o financiamento e o tempo para recuperar o investimento. Os números de partida vêm de uma fonte (Loop Aviation) e são ajustáveis.</p>
+
+      <form id="calc" class="calc" autocomplete="off">
+        <fieldset>
+          <legend>1. O que você vai tirar</legend>
+          <label><input type="checkbox" name="lic" value="PP" checked> PP</label>
+          <label><input type="checkbox" name="lic" value="PC" checked> PC</label>
+          <label><input type="checkbox" name="lic" value="IFR" checked> IFR</label>
+          <label><input type="checkbox" name="lic" value="MLTE" checked> MLTE</label>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Cenário de preço</legend>
+          <label class="full">Econômico ⟷ Alto: <output id="o-cen">50%</output>
+            <input type="range" id="cen" min="0" max="100" value="50">
+          </label>
+          <label>Ajuste da proposta da escola (%)
+            <input type="number" id="ajuste" value="0" min="-40" max="60" step="1">
+          </label>
+          <label>Reserva para horas extras (%)
+            <input type="number" id="reserva" value="15" min="0" max="50" step="1">
+          </label>
+          <label>Outros custos (R$): INVA, simulador, material, viagens
+            <input type="number" id="outros" value="0" min="0" step="500">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Como vai pagar</legend>
+          <label>Entrada (R$)
+            <input type="number" id="entrada" value="0" min="0" step="1000">
+          </label>
+          <label>Juros (% ao mês)
+            <input type="number" id="juros" value="2" min="0" max="10" step="0.1">
+          </label>
+          <label>Prazo (meses)
+            <input type="number" id="prazo" value="48" min="1" max="240" step="1">
+          </label>
+        </fieldset>
+
+        <fieldset>
+          <legend>4. Quanto você pode ganhar</legend>
+          <label class="full">Perfil de salário
+            <select id="salalvo"></select>
+          </label>
+          <label>Salário mensal bruto (R$)
+            <input type="number" id="salario" value="8000" min="0" step="100">
+          </label>
+          <label>% do salário para quitar o investimento
+            <input type="number" id="perc" value="30" min="1" max="100" step="1">
+          </label>
+        </fieldset>
+      </form>
+
+      <div id="calc-res" class="calc-res" aria-live="polite"></div>
+
+      <p class="aviso">Simulação educativa, não é recomendação financeira. Usa faixas de uma única fonte, taxas ANAC de R$ 115 por serviço (3 por licença) e CMA de R$ 800 como estimativas. Peça orçamentos reais por escrito.</p>
+
+      <div class="cartoes" data-cards="inv-total,inv-como,inv-onde,inv-financiar,inv-economizar,inv-retorno,inv-riscos"></div>
+    </section>
+
+    <!-- ---------- SANTOS DUMONT ---------- -->
+    <section id="dumont" class="painel" role="tabpanel" hidden>
+      <h3>Santos Dumont · Linha do tempo</h3>
+      <ol class="linha-tempo">
+        <li class="linha-click" data-d="dumont-vida" tabindex="0"><time>1873</time> Nasce em Palmira (MG).</li>
+        <li class="linha-click" data-d="dumont-vida" tabindex="0"><time>1898</time> Primeiro balão, o Brasil.</li>
+        <li class="linha-click" data-d="dumont-vida" tabindex="0"><time>1901</time> Contorna a Torre Eiffel com o dirigível nº 6.</li>
+        <li class="linha-click" data-d="dumont-14bis" tabindex="0"><time>1906</time> Voos do 14-Bis em Bagatelle, Paris.</li>
+        <li class="linha-click" data-d="dumont-vida" tabindex="0"><time>1909</time> Apresenta o Demoiselle.</li>
+        <li class="linha-click" data-d="dumont-legado" tabindex="0"><time>1932</time> Falece em Guarujá (SP).</li>
+      </ol>
+      <div class="cartoes" data-cards="dumont-vida,dumont-14bis,dumont-legado"></div>
+    </section>
+
+    <!-- ---------- GLOSSÁRIO ---------- -->
+    <section id="glossario" class="painel" role="tabpanel" hidden>
+      <h3>Glossário de siglas</h3>
+      <label for="gl-filtro" class="sr-only">Filtrar siglas</label>
+      <input id="gl-filtro" class="gl-filtro" type="search" placeholder="Filtrar: PP, PLA, CMA…">
+      <dl id="gl-lista" class="gl-lista"></dl>
+    </section>
+
+    <footer class="site-rodape">
+      <p>Informações de caráter geral, reunidas em 13/12/2026 a partir de fontes públicas. Confirme valores e requisitos na ANAC, no edital e na escola antes de decidir.</p>
+      <p><a href="#" id="ver-fontes">Ver todas as fontes</a></p>
+    </footer>
+  </main>
+
+  <!-- ========== PÁGINA DE DETALHE (abre ao clicar num cartão) ========== -->
+  <aside id="detalhe" class="detalhe" role="dialog" aria-modal="true" aria-labelledby="det-titulo" hidden>
+    <div class="det-fundo" data-fechar></div>
+    <article class="det-folha" tabindex="-1">
+      <header class="det-topo">
+        <div class="det-tit">
+          <span id="det-grupo" class="det-grupo"></span>
+          <h3 id="det-titulo"></h3>
+          <p id="det-resumo" class="det-resumo"></p>
+        </div>
+        <div class="det-acoes">
+          <button type="button" id="det-link" class="btn-peq" title="Copiar link desta página">Copiar link</button>
+          <button type="button" id="det-imprimir" class="btn-peq" title="Imprimir ou salvar em PDF">Imprimir</button>
+          <button type="button" id="det-fechar" class="btn-fechar" aria-label="Fechar página de detalhe">×</button>
+        </div>
+      </header>
+      <div id="det-corpo" class="det-corpo"></div>
+      <section id="det-rel" class="det-rel" hidden>
+        <h4>Veja também</h4>
+        <div id="det-rel-lista" class="chips"></div>
+      </section>
+      <section id="det-fontes" class="det-fontes" hidden>
+        <h4>Fontes</h4>
+        <ul id="det-fontes-lista"></ul>
+      </section>
+    </article>
+  </aside>
+
+  <!-- botão de som (melodia de entrada) -->
+  <button id="btn-som" class="btn-som oculto" type="button" aria-label="Ligar ou desligar a melodia" aria-pressed="false">
+    <span class="icone-som" aria-hidden="true">♪</span>
+  </button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="dados.js"></script>
+  <script src="dados2.js"></script>
+  <script src="dados3.js"></script>
+  <script src="planos2.js"></script>
+  <script src="fluxo.js"></script>
+  <script src="script.js"></script>
+  <script src="estudo.js"></script>
+  <script src="questoes.js"></script>
+  <script src="treino.js"></script>
+  <script src="hangar.js"></script>
+  <script src="dados-mapa.js"></script>
+  <script src="mapa.js"></script>
+  <script src="planejador.js"></script>
+  <script src="fraseologia.js"></script>
+  <script src="diario.js"></script>
+  <script src="extras.js"></script>
+  <script src="pwa.js"></script>
+</body>
+</html>

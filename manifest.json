@@ -1,0 +1,17 @@
+{
+  "name": "Asas do Brasil — Aviação civil",
+  "short_name": "Asas do Brasil",
+  "description": "Guia de aviação civil brasileira: ANAC, NAV Brasil, formação de piloto, concursos, plano de estudo e ferramentas.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e6d3a3",
+  "theme_color": "#8f1d1d",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
