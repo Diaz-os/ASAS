@@ -12,6 +12,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
+  <script src="tema.js"></script>
 </head>
 <body>
 
@@ -68,31 +69,50 @@
       <!-- navegação em dois níveis: grupos e abas do grupo -->
       <nav class="grupos" role="tablist" aria-label="Áreas do site">
         <button type="button" class="grupo ativo" data-grupo="inicio"><span aria-hidden="true">🏠</span>Início</button>
-        <button type="button" class="grupo" data-grupo="planejar"><span aria-hidden="true">🧭</span>Planejar</button>
-        <button type="button" class="grupo" data-grupo="praticar"><span aria-hidden="true">🛠️</span>Praticar</button>
         <button type="button" class="grupo" data-grupo="formacao"><span aria-hidden="true">🎓</span>Formação</button>
-        <button type="button" class="grupo" data-grupo="orgaos"><span aria-hidden="true">🏛️</span>Órgãos e concursos</button>
-        <button type="button" class="grupo" data-grupo="cultura"><span aria-hidden="true">📚</span>Cultura</button>
+        <button type="button" class="grupo" data-grupo="carreira"><span aria-hidden="true">💼</span>Carreira e custos</button>
+        <button type="button" class="grupo" data-grupo="estudar"><span aria-hidden="true">📚</span>Estudar</button>
+        <button type="button" class="grupo" data-grupo="voar"><span aria-hidden="true">🛩️</span>Voar</button>
+        <button type="button" class="grupo" data-grupo="radio"><span aria-hidden="true">📻</span>Rádio</button>
+        <button type="button" class="grupo" data-grupo="sobre"><span aria-hidden="true">🏛️</span>Órgãos e mundo</button>
       </nav>
       <nav class="abas" id="sub-abas" role="tablist" aria-label="Seções da área" hidden>
-        <button class="aba destaque" role="tab" data-alvo="estudo" aria-selected="false">★ Plano de estudo</button>
-        <button class="aba destaque" role="tab" data-alvo="fluxo" aria-selected="false">★ Fluxograma</button>
-        <button class="aba" role="tab" data-alvo="carreira" aria-selected="false">Carreira e salários</button>
-        <button class="aba" role="tab" data-alvo="investimento" aria-selected="false">Investimento</button>
-        <button class="aba novo" role="tab" data-alvo="treino" aria-selected="false">Treino de questões</button>
-        <button class="aba novo" role="tab" data-alvo="hangar" aria-selected="false">Hangar do piloto</button>
-        <button class="aba novo" role="tab" data-alvo="planejador" aria-selected="false">Planejador de voo</button>
-        <button class="aba novo" role="tab" data-alvo="fraseologia" aria-selected="false">Fraseologia</button>
-        <button class="aba novo" role="tab" data-alvo="diario" aria-selected="false">Diário de bordo</button>
+        <button class="aba" role="tab" data-alvo="inicio" aria-selected="false">Início</button>
+        <button class="aba novo" role="tab" data-alvo="validades" aria-selected="false">⏰ Controle de validades</button>
+        <button class="aba novo" role="tab" data-alvo="backup" aria-selected="false">💾 Meus dados e backup</button>
         <button class="aba" role="tab" data-alvo="pp" aria-selected="false">Piloto Privado (PP)</button>
         <button class="aba" role="tab" data-alvo="pc" aria-selected="false">Piloto Comercial (PC)</button>
         <button class="aba" role="tab" data-alvo="inva" aria-selected="false">INVA</button>
         <button class="aba" role="tab" data-alvo="cavag" aria-selected="false">CAVAG</button>
         <button class="aba" role="tab" data-alvo="habilitacoes" aria-selected="false">Habilitações</button>
-        <button class="aba novo" role="tab" data-alvo="mapa" aria-selected="false">Mapa de escolas</button>
+        <button class="aba" role="tab" data-alvo="mapa" aria-selected="false">Mapa de escolas</button>
+        <button class="aba" role="tab" data-alvo="carreira" aria-selected="false">Carreira e salários</button>
+        <button class="aba" role="tab" data-alvo="investimento" aria-selected="false">Investimento</button>
+        <button class="aba novo" role="tab" data-alvo="financia" aria-selected="false">Simulador de financiamento</button>
+        <button class="aba novo" role="tab" data-alvo="caminhos" aria-selected="false">Comparador de caminhos</button>
+        <button class="aba novo" role="tab" data-alvo="aulas" aria-selected="false">Mini-aulas de teoria</button>
+        <button class="aba destaque" role="tab" data-alvo="estudo" aria-selected="false">★ Plano de estudo</button>
+        <button class="aba destaque" role="tab" data-alvo="fluxo" aria-selected="false">★ Fluxograma</button>
+        <button class="aba" role="tab" data-alvo="treino" aria-selected="false">Treino de questões</button>
+        <button class="aba novo" role="tab" data-alvo="simulado" aria-selected="false">Simulado de prova</button>
+        <button class="aba novo" role="tab" data-alvo="espaco" aria-selected="false">Quiz de espaço aéreo</button>
+        <button class="aba" role="tab" data-alvo="hangar" aria-selected="false">Hangar do piloto</button>
+        <button class="aba" role="tab" data-alvo="planejador" aria-selected="false">Planejador de voo</button>
+        <button class="aba novo" role="tab" data-alvo="meteo" aria-selected="false">METAR e TAF</button>
+        <button class="aba novo" role="tab" data-alvo="trafego" aria-selected="false">Tráfego aéreo ao vivo</button>
+        <button class="aba novo" role="tab" data-alvo="pouso" aria-selected="false">Simulador de pouso</button>
+        <button class="aba novo" role="tab" data-alvo="ils" aria-selected="false">Simulador ILS</button>
+        <button class="aba novo" role="tab" data-alvo="checklist" aria-selected="false">Checklists</button>
+        <button class="aba" role="tab" data-alvo="diario" aria-selected="false">Diário de bordo</button>
+        <button class="aba" role="tab" data-alvo="fraseologia" aria-selected="false">🇬🇧 Inglês (OACI)</button>
+        <button class="aba novo" role="tab" data-alvo="fraseo-pt" aria-selected="false">🇧🇷 Português</button>
+        <button class="aba novo" role="tab" data-alvo="fraseo-es" aria-selected="false">🇪🇸 Español</button>
+        <button class="aba novo" role="tab" data-alvo="radiovoz" aria-selected="false">Treino por voz</button>
         <button class="aba" role="tab" data-alvo="anac" aria-selected="false">ANAC</button>
         <button class="aba" role="tab" data-alvo="nav" aria-selected="false">NAV Brasil</button>
         <button class="aba" role="tab" data-alvo="concurso" aria-selected="false">Concursos</button>
+        <button class="aba novo" role="tab" data-alvo="noticias" aria-selected="false">Notícias</button>
+        <button class="aba novo" role="tab" data-alvo="aeronaves" aria-selected="false">Identificador de aeronaves</button>
         <button class="aba" role="tab" data-alvo="dumont" aria-selected="false">Santos Dumont</button>
         <button class="aba" role="tab" data-alvo="glossario" aria-selected="false">Glossário</button>
       </nav>
@@ -106,16 +126,35 @@
         <div id="continuar" class="continuar" hidden></div>
       </div>
 
+      <h4 class="subtitulo-painel">Ferramentas em destaque</h4>
+      <div class="destaques">
+        <button type="button" class="dest-card" data-ir="planejador"><span>🧭</span><b>Planejador de voo</b><small>Navlog entre aeródromos reais</small></button>
+        <button type="button" class="dest-card" data-ir="mapa"><span>🗺️</span><b>Mapa de escolas</b><small>Aeródromos e aeroclubes</small></button>
+        <button type="button" class="dest-card" data-ir="pouso"><span>🛬</span><b>Simulador de pouso</b><small>Vento de través, jogo</small></button>
+        <button type="button" class="dest-card" data-ir="fraseologia"><span>📻</span><b>Fraseologia</b><small>Inglês, português e espanhol</small></button>
+        <button type="button" class="dest-card" data-ir="radiovoz"><span>🎙️</span><b>Treino por voz</b><small>Responda ao controlador falando</small></button>
+        <button type="button" class="dest-card" data-ir="caminhos"><span>⚖️</span><b>Comparador de caminhos</b><small>Linha aérea, agrícola, concurso…</small></button>
+        <button type="button" class="dest-card" data-ir="financia"><span>💳</span><b>Financiamento</b><small>Price × SAC e carência</small></button>
+        <button type="button" class="dest-card" data-ir="meteo"><span>☁️</span><b>METAR e TAF</b><small>Busca e tradução</small></button>
+        <button type="button" class="dest-card" data-ir="simulado"><span>📝</span><b>Simulado de prova</b><small>Cronômetro e nota por matéria</small></button>
+        <button type="button" class="dest-card" data-ir="ils"><span>🎯</span><b>Simulador ILS</b><small>Agulhas, rampa e decisão</small></button>
+        <button type="button" class="dest-card" data-ir="aulas"><span>🎓</span><b>Mini-aulas</b><small>Teoria em 5 minutos</small></button>
+        <button type="button" class="dest-card" data-ir="validades"><span>⏰</span><b>Validades</b><small>CMA, habilitações, seguro</small></button>
+        <button type="button" class="dest-card" data-ir="aeronaves"><span>🛩️</span><b>Aeronaves</b><small>Fichas e quiz de silhuetas</small></button>
+        <button type="button" class="dest-card" data-ir="trafego"><span>📡</span><b>Tráfego ao vivo</b><small>Mapas públicos de ADS-B</small></button>
+        <button type="button" class="dest-card" data-ir="backup"><span>💾</span><b>Meus dados</b><small>Backup e importação</small></button>
+      </div>
+
       <h4 class="subtitulo-painel">Por onde começar?</h4>
       <div class="trilhas">
         <article class="trilha">
           <h5><span aria-hidden="true">✈️</span> Quero ser piloto</h5>
           <ol>
             <li><button type="button" data-ir="carreira">Ver carreiras e salários</button></li>
+            <li><button type="button" data-ir="caminhos">Comparar caminhos</button></li>
             <li><button type="button" data-ir="investimento">Calcular quanto investir</button></li>
             <li><button type="button" data-ir="mapa">Achar escola ou aeroclube no mapa</button></li>
             <li><button type="button" data-ir="pp">Piloto Privado (PP)</button></li>
-            <li><button type="button" data-ir="pc">Piloto Comercial (PC)</button></li>
             <li><button type="button" data-ir="diario">Registrar minhas horas</button></li>
           </ol>
         </article>
@@ -130,14 +169,13 @@
           </ol>
         </article>
         <article class="trilha">
-          <h5><span aria-hidden="true">📚</span> Já estou estudando</h5>
+          <h5><span aria-hidden="true">📚</span> Já estou estudando para voar</h5>
           <ol>
             <li><button type="button" data-ir="estudo">Abrir meu plano semanal</button></li>
-            <li><button type="button" data-ir="treino">Fazer um simulado</button></li>
+            <li><button type="button" data-ir="espaco">Quiz de espaço aéreo</button></li>
             <li><button type="button" data-ir="hangar">Usar o Hangar do piloto</button></li>
-            <li><button type="button" data-ir="planejador">Planejar um voo (navlog)</button></li>
+            <li><button type="button" data-ir="checklist">Praticar checklists</button></li>
             <li><button type="button" data-ir="fraseologia">Treinar fraseologia</button></li>
-            <li><button type="button" data-ir="fluxo">Corrigir a rota no fluxograma</button></li>
             <li><button type="button" data-ir="glossario">Tirar dúvida de sigla</button></li>
           </ol>
         </article>
@@ -145,16 +183,18 @@
 
       <h4 class="subtitulo-painel">Mapa do site</h4>
       <div class="mapa-site">
-        <article><h5>🧭 Planejar</h5><p>Monte o caminho e acompanhe o plano.</p>
-          <div class="chips"><button type="button" data-ir="estudo">Plano de estudo</button><button type="button" data-ir="fluxo">Fluxograma</button><button type="button" data-ir="carreira">Carreira e salários</button><button type="button" data-ir="investimento">Investimento</button></div></article>
-        <article><h5>🛠️ Praticar</h5><p>Treine, calcule e registre seus voos.</p>
-          <div class="chips"><button type="button" data-ir="treino">Treino de questões</button><button type="button" data-ir="hangar">Hangar do piloto</button><button type="button" data-ir="planejador">Planejador de voo</button><button type="button" data-ir="fraseologia">Fraseologia</button><button type="button" data-ir="diario">Diário de bordo</button></div></article>
-        <article><h5>🎓 Formação</h5><p>Licenças, cursos e habilitações.</p>
+        <article><h5>💼 Carreira e custos</h5><p>Quanto custa, quanto se ganha e qual caminho escolher.</p>
+          <div class="chips"><button type="button" data-ir="carreira">Carreira e salários</button><button type="button" data-ir="investimento">Investimento</button><button type="button" data-ir="financia">Financiamento</button><button type="button" data-ir="caminhos">Comparador de caminhos</button></div></article>
+        <article><h5>📚 Estudar</h5><p>Plano, rota de decisões e treino.</p>
+          <div class="chips"><button type="button" data-ir="aulas">Mini-aulas</button><button type="button" data-ir="estudo">Plano de estudo</button><button type="button" data-ir="fluxo">Fluxograma</button><button type="button" data-ir="treino">Treino de questões</button><button type="button" data-ir="simulado">Simulado</button><button type="button" data-ir="espaco">Espaço aéreo</button></div></article>
+        <article><h5>🛩️ Voar</h5><p>Planeje, calcule e treine o voo.</p>
+          <div class="chips"><button type="button" data-ir="hangar">Hangar do piloto</button><button type="button" data-ir="planejador">Planejador</button><button type="button" data-ir="meteo">METAR e TAF</button><button type="button" data-ir="trafego">Tráfego ao vivo</button><button type="button" data-ir="pouso">Simulador de pouso</button><button type="button" data-ir="ils">Simulador ILS</button><button type="button" data-ir="checklist">Checklists</button><button type="button" data-ir="diario">Diário de bordo</button></div></article>
+        <article><h5>📻 Rádio</h5><p>Fraseologia em três idiomas.</p>
+          <div class="chips"><button type="button" data-ir="fraseologia">Inglês</button><button type="button" data-ir="fraseo-pt">Português</button><button type="button" data-ir="fraseo-es">Español</button><button type="button" data-ir="radiovoz">Treino por voz</button></div></article>
+        <article><h5>🎓 Formação</h5><p>Licenças, cursos e escolas.</p>
           <div class="chips"><button type="button" data-ir="pp">PP</button><button type="button" data-ir="pc">PC</button><button type="button" data-ir="inva">INVA</button><button type="button" data-ir="cavag">CAVAG</button><button type="button" data-ir="habilitacoes">Habilitações</button><button type="button" data-ir="mapa">Mapa de escolas</button></div></article>
-        <article><h5>🏛️ Órgãos e concursos</h5><p>Quem regula e como entrar.</p>
-          <div class="chips"><button type="button" data-ir="anac">ANAC</button><button type="button" data-ir="nav">NAV Brasil</button><button type="button" data-ir="concurso">Concursos</button></div></article>
-        <article><h5>📚 Cultura</h5><p>História e vocabulário.</p>
-          <div class="chips"><button type="button" data-ir="dumont">Santos Dumont</button><button type="button" data-ir="glossario">Glossário</button></div></article>
+        <article><h5>🏛️ Órgãos e mundo</h5><p>Quem regula, concursos, notícias e história.</p>
+          <div class="chips"><button type="button" data-ir="anac">ANAC</button><button type="button" data-ir="nav">NAV Brasil</button><button type="button" data-ir="concurso">Concursos</button><button type="button" data-ir="noticias">Notícias</button><button type="button" data-ir="aeronaves">Aeronaves</button><button type="button" data-ir="dumont">Santos Dumont</button><button type="button" data-ir="glossario">Glossário</button></div></article>
       </div>
 
       <div id="instalar-box" class="instalar-box" hidden></div>
@@ -320,7 +360,7 @@
     <section id="fraseologia" class="painel painel-destaque" role="tabpanel" hidden>
       <div class="hero-destaque">
         <span class="selo-dest">Novo</span>
-        <h3>Treinador de fraseologia</h3>
+        <h3>Fraseologia em inglês (OACI)</h3>
         <p>Aprenda a falar no rádio como piloto: <strong>alfabeto fonético</strong>, leitura de <strong>números</strong>, <strong>respostas ao controlador</strong> (readback), <strong>termos</strong> essenciais e como montar uma chamada. Com voz sintetizada, placar e sequência de acertos.</p>
       </div>
       <details class="como-funciona"><summary>Como funciona</summary>
@@ -331,8 +371,9 @@
           <li><b>Termos:</b> cartões que viram, com marcação “revisar”.</li>
           <li><b>Montar a chamada:</b> gera uma chamada inicial pronta para treinar em voz alta.</li>
         </ol></details>
+      <p class="legenda">Outras áreas: <button type="button" class="chip" data-ir="fraseo-pt">🇧🇷 Português</button> <button type="button" class="chip" data-ir="fraseo-es">🇪🇸 Español</button> <button type="button" class="chip" data-ir="radiovoz">🎙 Treino por voz</button></p>
       <div id="fr-app"></div>
-      <p class="aviso">Conteúdo educativo baseado na fraseologia padrão da OACI, em inglês. No Brasil também existe a fraseologia em português e procedimentos locais: no voo real, siga o que a ANAC, o DECEA e o seu instrutor determinam. O áudio usa a voz do seu navegador e pode soar diferente de um rádio real.</p>
+      
     </section>
 
     <!-- ---------- PLANEJADOR ---------- -->
@@ -350,6 +391,193 @@
           <li>O cálculo é refeito a cada mudança. Use “Imprimir navlog” para levar a folha no voo de treino.</li>
         </ol></details>
       <div id="pl-app"></div>
+    </section>
+
+    <section id="caminhos" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Comparador de caminhos</h3>
+        <p>Linha aérea, agrícola, instrutor, táxi aéreo ou concurso? Informe <strong>orçamento, prazo, salário desejado</strong> e o quanto você quer voar: o site ordena os caminhos e mostra custo, prazo e salário lado a lado.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Preencha seu orçamento, o tempo que você aceita esperar e o salário que precisa no começo.</li><li>Ajuste os dois controles: <b>quanto quer voar</b> e <b>quanto valoriza estabilidade</b>.</li><li>Veja a pontuação de aderência de cada caminho e os pontos de atenção.</li><li>Os valores de custo e salário vêm das tabelas do site. Os <b>prazos são estimativas</b> e o preço do CAVAG não é divulgado: confirme em orçamentos reais.</li></ol></details>
+      <div id="cm-app"></div>
+      <p class="aviso">Ferramenta de reflexão, não é recomendação de carreira ou financeira. Mercado, salários e exigências mudam.</p>
+    </section>
+
+    <section id="financia" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Simulador de financiamento</h3>
+        <p>Quanto você paga de verdade para financiar a formação? Compare <strong>Price × SAC</strong>, veja o efeito da <strong>carência</strong> e das <strong>amortizações extras</strong>, o saldo devedor no tempo e quando o curso “se paga”.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Escolha o pacote (ou digite o valor), a entrada, os juros, o prazo e a carência.</li><li>Veja a tabela comparativa e o gráfico do saldo devedor.</li><li>Informe quando começa o salário para ver se a parcela cabe no orçamento.</li><li>Teste uma amortização extra mensal: ela reduz prazo e juros.</li></ol></details>
+      <div id="fn-app"></div>
+      <p class="aviso">Simulação educativa. Não inclui seguro, tarifas, IOF nem inflação. A calculadora completa de custos por licença está na aba Investimento.</p>
+    </section>
+
+    <section id="espaco" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Quiz de espaço aéreo, sinais e altimetria</h3>
+        <p>Teste o que cai em prova e na prática: <strong>espaços aéreos</strong>, <strong>sinais luminosos da torre</strong>, <strong>altimetria</strong>, numeração de pistas, níveis de cruzeiro e códigos de transponder.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Escolha uma categoria ou “Todas”.</li><li>Cada resposta traz a explicação.</li><li>Os erros ficam guardados para uma rodada de revisão.</li></ol></details>
+      <div id="ea-app"></div>
+      
+    </section>
+
+    <section id="meteo" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>METAR e TAF</h3>
+        <p>Busque o <strong>METAR</strong> e o <strong>TAF</strong> de um aeródromo, favorite seus aeroportos e traduza o texto no decodificador do Hangar. Se a busca ao vivo for bloqueada, o plano B é colar o texto.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Digite o ICAO (ex.: SBBR) e clique em buscar.</li><li>Se o navegador bloquear a consulta (é comum), siga o plano B ou configure o proxy gratuito.</li><li>“Decodificar” abre o Hangar com o METAR já traduzido em português e com a categoria de voo.</li></ol></details>
+      <div id="mt-app"></div>
+      <p class="aviso">Informação educativa. Para voar, use o briefing oficial (REDEMET/AISWEB) e os produtos do DECEA.</p>
+    </section>
+
+    <section id="pouso" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Simulador de pouso com vento de través</h3>
+        <p>Um jogo didático: conduza o avião na final com <strong>vento lateral</strong>, corrija a proa para manter o eixo da pista e controle a razão de descida. Ao tocar, você recebe nota e explicação.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Clique em “Novo pouso”.</li><li>Gire a proa (setas ◀ ▶ ou botões) para compensar a deriva do vento e ficar sobre o eixo.</li><li>Use ▲ ▼ para acertar a razão de descida e seguir a rampa de 3° (linha vermelha).</li><li>Toque entre 150 e 600 m da cabeceira, perto do eixo e com descida suave.</li></ol></details>
+      <div id="ps-app"></div>
+      <p class="aviso">Física muito simplificada, só para fixar a ideia de deriva e rampa. Não substitui treinamento com instrutor e simulador certificado.</p>
+    </section>
+
+    <section id="checklist" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Checklists de voo</h3>
+        <p>Pratique a <strong>disciplina do checklist</strong>: da inspeção externa ao corte do motor, com fases, progresso, itens seus e um modelo para aeronave com trem retrátil.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Escolha o perfil da aeronave.</li><li>Marque os itens em ordem; a fase concluída vira verde.</li><li>Adicione itens seus em qualquer fase e imprima a folha.</li></ol></details>
+      <div id="ck-app"></div>
+      
+    </section>
+
+    <section id="fraseo-pt" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Fraseologia em português (Brasil)</h3>
+        <p>Área própria para a <strong>fraseologia em português</strong> do controle de tráfego aéreo brasileiro: palavras convencionais (CIENTE, CUMPRIREI, COTEJE…), números, cotejamento e chamadas de circuito.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Alfabeto e números: como o MCA 100-16 manda falar (inclusive o 6 como “MEIA”).</li><li>Responda ao ATC: situações de táxi, decolagem, circuito, pouso e emergência.</li><li>Termos em cartões e montador de chamada.</li></ol></details>
+      <div id="fr-app-pt"></div>
+      
+    </section>
+
+    <section id="fraseo-es" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Fraseología en español</h3>
+        <p>Área própria para <strong>fraseologia em espanhol</strong> (OACI): palavras convencionais, números com “coma”, colação das autorizações e emergências. Útil para voar na América Latina.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Alfabeto e números em espanhol.</li><li>Responda ao ATC (instruções e explicações em português).</li><li>Termos em cartões e montador de chamada.</li></ol></details>
+      <div id="fr-app-es"></div>
+      
+    </section>
+
+    <section id="radiovoz" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Treino de rádio por voz</h3>
+        <p>O site <strong>fala a instrução do controlador</strong> e você responde em voz alta. O navegador transcreve e confere o seu cotejamento (readback), em inglês, português ou espanhol.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Escolha o idioma.</li><li>Ouça a instrução (clique em “Ouvir de novo” se precisar).</li><li>Clique em “Falar o cotejamento” e permita o microfone; ou digite a resposta.</li><li>Veja o que faltou e o modelo correto.</li></ol></details>
+      <div id="rv-app"></div>
+      <p class="aviso">O reconhecimento de voz usa o serviço do seu navegador (Chrome/Edge funcionam melhor; precisa de https ou localhost) e pode errar números. Sua voz é processada pelo navegador, não por este site.</p>
+    </section>
+
+    <section id="noticias" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Notícias e fontes oficiais</h3>
+        <p>Destaques sobre <strong>aeroclubes, licenças e ANAC</strong>, mais as fontes oficiais para acompanhar. Se você configurar o proxy opcional, também lê feeds RSS aqui.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Leia os destaques (coletados em 16/12/2026).</li><li>Siga as fontes oficiais.</li><li>Opcional: cole um feed RSS (requer o proxy da aba METAR e TAF).</li></ol></details>
+      <div id="nt-app"></div>
+      
+    </section>
+
+    <section id="simulado" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Simulado de prova</h3>
+        <p>Faça uma prova completa de treino, com <strong>cronômetro</strong>, navegação livre entre as questões, marcação para revisar e <strong>nota por matéria</strong> no final, com gabarito comentado.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Escolha o tipo de prova (PP, PC, concurso ou misto), o número de questões e se quer cronômetro.</li><li>Responda no seu ritmo: dá para voltar, trocar a resposta e marcar questões para revisar.</li><li>Ao finalizar, veja a nota, o tempo, o desempenho por matéria e o gabarito.</li><li>Os últimos simulados ficam no histórico. Use “refazer só as erradas” para fixar o que errou.</li></ol></details>
+      <div id="sm-app"></div>
+      <p class="aviso">Questões autorais de treino, não são oficiais. A nota de 70% é só uma referência: confirme a regra da banca ou da ANAC.</p>
+    </section>
+
+    <section id="ils" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Simulador de aproximação por instrumentos (ILS)</h3>
+        <p>Treine a leitura das <strong>agulhas do ILS</strong>: intercepte o localizer, capture a rampa de 3° e chegue à altura de decisão estabilizado, com vento de través.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Clique em “Nova aproximação”. Você começa a 9 NM, fora do eixo, voando em proa de interceptação.</li><li>Use ◀ ▶ para curvar e ▲ ▼ para ajustar a razão de descida (setas do teclado também funcionam).</li><li>Voe para as agulhas: agulha à direita, vire à direita; agulha acima, você está abaixo da rampa.</li><li>Na altura de decisão (200 ft), as agulhas precisam estar a menos de 1 ponto, senão o correto é arremeter.</li></ol></details>
+      <div id="il-app"></div>
+      <p class="aviso">Física muito simplificada e sensibilidades aproximadas. Serve para entender o ILS antes do treino IFR com instrutor, não o substitui.</p>
+    </section>
+
+    <section id="backup" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Meus dados e backup</h3>
+        <p>Tudo o que você faz no site (diário de bordo, placares, simulados, checklists, favoritos) fica <strong>só neste navegador</strong>. Aqui você baixa um arquivo de segurança e leva seus dados para outro aparelho.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Clique em “Baixar meu backup” e guarde o arquivo (Drive, e-mail).</li><li>Em outro aparelho, abra o site e use “Importar backup”.</li><li>Mesclar mantém os dados que já existem; substituir troca tudo pelo conteúdo do arquivo.</li><li>Limpar os dados do navegador apaga tudo. Por isso, faça backup de vez em quando.</li></ol></details>
+      <div id="bk-app"></div>
+      <p class="aviso">O arquivo fica com você: este site não envia seus dados para nenhum servidor.</p>
+    </section>
+
+    <section id="aulas" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Mini-aulas de teoria</h3>
+        <p>Oito lições curtas, em português claro, sobre o que todo piloto precisa dominar: <strong>aerodinâmica, instrumentos, meteorologia, navegação, regras do ar, rádio, fatores humanos e peso e balanceamento</strong>. Cada aula termina com um mini-quiz.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Escolha uma aula (5 a 6 minutos de leitura).</li><li>Leia os blocos e responda ao mini-quiz de 3 questões.</li><li>Suas aulas concluídas ficam marcadas, com a nota.</li><li>Depois, fixe no Treino de questões e no Simulado.</li></ol></details>
+      <div id="au-app"></div>
+      
+    </section>
+
+    <section id="aeronaves" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Identificador de aeronaves</h3>
+        <p>Descubra qual é o avião: veja <strong>fichas com silhueta</strong>, filtre pelo que você viu (asa, motores, cauda, trem) ou jogue o <strong>quiz de silhuetas</strong>.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Em “Fichas”, veja os 13 aviões, do Cessna 172 ao Boeing 747, com dicas de como reconhecer.</li><li>Em “Identificar”, marque o que viu e a lista se reduz.</li><li>No quiz, adivinhe pela silhueta.</li></ol></details>
+      <div id="av-app"></div>
+      
+    </section>
+
+    <section id="trafego" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Tráfego aéreo ao vivo</h3>
+        <p>Veja os aviões voando agora, em mapas públicos de ADS-B. Escolha a região (ou um aeródromo pelo ICAO) e o serviço, e o mapa já abre centralizado.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Escolha a região ou digite o ICAO de um aeródromo.</li><li>Escolha o serviço de mapa.</li><li>Clique em “Abrir em nova aba” (ou “Mostrar aqui”, se o provedor permitir).</li></ol></details>
+      <div id="tf-app"></div>
+      
+    </section>
+
+    <section id="validades" class="painel painel-destaque" role="tabpanel" hidden>
+      <div class="hero-destaque">
+        <span class="selo-dest">Novo</span>
+        <h3>Controle de validades</h3>
+        <p>Cadastre quando vencem o <strong>CMA, as habilitações, o seguro, as inspeções</strong> e o que mais precisar. O site avisa na página inicial quando algo está perto de vencer e gera um <strong>lembrete para o seu calendário</strong>.</p>
+      </div>
+      <details class="como-funciona"><summary>Como funciona</summary><ol><li>Escolha o item, informe a data de vencimento (conforme o seu documento) e adicione.</li><li>Cores: 🟢 em dia · 🟡 menos de 90 dias · 🟠 menos de 30 dias · 🔴 vencido.</li><li>O botão 📅 baixa um arquivo que o Google Agenda, o Apple Calendário e o Outlook abrem, com aviso 30 e 7 dias antes.</li><li>Seus dados ficam só neste navegador: faça backup em “Meus dados”.</li></ol></details>
+      <div id="vl-app"></div>
+      
     </section>
 
     <!-- ---------- DIÁRIO DE BORDO ---------- -->
@@ -635,14 +863,32 @@
   <script src="script.js"></script>
   <script src="estudo.js"></script>
   <script src="questoes.js"></script>
+  <script src="questoes2.js"></script>
   <script src="treino.js"></script>
   <script src="hangar.js"></script>
   <script src="dados-mapa.js"></script>
   <script src="mapa.js"></script>
   <script src="planejador.js"></script>
+  <script src="fraseo-extra.js"></script>
   <script src="fraseologia.js"></script>
+  <script src="radiovoz.js"></script>
+  <script src="pouso.js"></script>
+  <script src="checklist.js"></script>
+  <script src="espaco-extra.js"></script>
+  <script src="espaco.js"></script>
+  <script src="simulado.js"></script>
+  <script src="ils.js"></script>
+  <script src="backup.js"></script>
+  <script src="aulas.js"></script>
+  <script src="aeronaves.js"></script>
+  <script src="trafego.js"></script>
+  <script src="validades.js"></script>
+  <script src="decisao.js"></script>
+  <script src="meteo.js"></script>
+  <script src="noticias.js"></script>
   <script src="diario.js"></script>
   <script src="extras.js"></script>
+  <script src="lateral.js"></script>
   <script src="pwa.js"></script>
 </body>
 </html>

@@ -223,12 +223,13 @@ let abaAtual = "inicio";
 
 // cada aba pertence a um grupo; o grupo "inicio" não tem abas
 const GRUPOS = {
-  inicio: ["inicio"],
-  planejar: ["estudo", "fluxo", "carreira", "investimento"],
-  praticar: ["treino", "hangar", "planejador", "fraseologia", "diario"],
+  inicio: ["inicio", "validades", "backup"],
   formacao: ["pp", "pc", "inva", "cavag", "habilitacoes", "mapa"],
-  orgaos: ["anac", "nav", "concurso"],
-  cultura: ["dumont", "glossario"],
+  carreira: ["carreira", "investimento", "financia", "caminhos"],
+  estudar: ["aulas", "estudo", "fluxo", "treino", "simulado", "espaco"],
+  voar: ["hangar", "planejador", "meteo", "trafego", "pouso", "ils", "checklist", "diario"],
+  radio: ["fraseologia", "fraseo-pt", "fraseo-es", "radiovoz"],
+  sobre: ["anac", "nav", "concurso", "noticias", "aeronaves", "dumont", "glossario"],
 };
 const grupoDe = (id) => Object.keys(GRUPOS).find((g) => GRUPOS[g].includes(id)) || "inicio";
 const ultimaDoGrupo = {};
@@ -240,7 +241,7 @@ function mostrarGrupo(g) {
     b.setAttribute("aria-selected", ativo);
   });
   abas.forEach((a) => { a.hidden = !GRUPOS[g].includes(a.dataset.alvo); });
-  subAbas.hidden = g === "inicio";
+  subAbas.hidden = GRUPOS[g].length < 2;
 }
 
 function abrirAba(id, atualizarHash = true) {
@@ -249,6 +250,7 @@ function abrirAba(id, atualizarHash = true) {
   const g = grupoDe(id);
   ultimaDoGrupo[g] = id;
   mostrarGrupo(g);
+  if (typeof window.atualizaLateral === "function") window.atualizaLateral(id);
   abas.forEach((aba) => {
     const ativa = aba.dataset.alvo === id;
     aba.classList.toggle("ativa", ativa);

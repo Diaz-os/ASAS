@@ -71,7 +71,7 @@
   // camadas
   svg.innerHTML = `<rect class="mp-mar" x="-2000" y="-2000" width="5000" height="5000"/>
     <g id="mp-base">${window.MapaBR.base()}</g><g id="mp-ufs">${window.MapaBR.ufs()}</g>
-    <g id="mp-pts"></g><g id="mp-eu"></g>`;
+    <g id="mp-pts"></g><g id="mp-lab"></g><g id="mp-eu"></g>`;
   const gp = svg.querySelector("#mp-pts");
 
   function visiveis() {
@@ -83,6 +83,43 @@
   }
 
   function raio() { return Math.max(1.6, 5.2 * (est.vb[2] / M.W) ** 0.7); }
+
+  // ---------- rótulos com nome (sem sobreposição) e identificação por toque ----------
+  function pxW() { return svg.getBoundingClientRect().width || 700; }
+  function rotular(aer, esl, r) {
+    const g = svg.querySelector("#mp-lab"); if (!g) return;
+    const [vx, vy, vw, vh] = est.vb, pw = pxW(), u = vw / pw; // u = unidades do mapa por pixel de tela
+    const fs = 11 * u, cand = [];
+    const ehSel = (k) => est.sel === k;
+    esl.forEach((e) => cand.push({ k: "e:" + e.i + e.n, t: vw < M.W * 0.4 ? e.n : e.n.replace(/^(Aeroclube|Aero Clube) (de |do |da |dos |das )?/i, "AC ").replace(/\s*\(.*\)\s*$/, ""), ap: e.ap, pr: ehSel("e:" + e.i + e.n) ? 0 : 1, esc: 1 }));
+    if (vw < M.W * 0.4) aer.forEach((a) => { if (!esl.some((e) => e.i === a.icao)) cand.push({ k: "a:" + a.icao, t: a.icao, ap: a, pr: ehSel("a:" + a.icao) ? 0 : 2, esc: 0 }); });
+    const sa = est.sel && est.sel.startsWith("a:") ? porIcao[est.sel.slice(2)] : null;
+    if (sa && !cand.some((c) => c.k === est.sel)) cand.push({ k: est.sel, t: sa.icao + " · " + sa.nome, ap: sa, pr: 0, esc: 0 });
+    cand.sort((a, b) => a.pr - b.pr);
+    const caixas = [], tam = 11; let h = "";
+    for (const c of cand) {
+      const [x, y] = proj(c.ap.lat, c.ap.lon);
+      if (x < vx - 10 || x > vx + vw + 10 || y < vy - 10 || y > vy + vh + 10) continue;
+      const w = c.t.length * tam * 0.58 + 6, hh = tam + 4, sx = ((x - vx) / vw) * pw, sy = ((y - vy) / vh) * (pw * vh / vw);
+      let lado = 1, bx = sx + 9;
+      const tenta = (bx0) => { const b = [bx0, sy - hh / 2, bx0 + w, sy + hh / 2]; return caixas.some((q) => b[0] < q[2] && b[2] > q[0] && b[1] < q[3] && b[3] > q[1]) ? null : b; };
+      let b = tenta(bx); if (!b) { b = tenta(sx - 9 - w); lado = -1; }
+      if (!b && c.pr > 0) continue;
+      if (!b) { b = [bx, sy - hh / 2, bx + w, sy + hh / 2]; lado = 1; }
+      caixas.push(b);
+      const tx = lado === 1 ? x + 9 * u : x - 9 * u;
+      h += `<text class="mp-lab${c.pr === 0 ? " sel" : ""}${c.esc ? " esc" : ""}" x="${tx.toFixed(1)}" y="${(y + fs * 0.35).toFixed(1)}" text-anchor="${lado === 1 ? "start" : "end"}" style="font-size:${fs.toFixed(2)}px;stroke-width:${(3 * u).toFixed(2)}px">${esc(c.t)}</text>`;
+    }
+    g.innerHTML = h;
+  }
+  // acha o ponto mais perto do toque/clique (o SVG captura o ponteiro, então o alvo do evento não serve)
+  function achar(ev) {
+    const [sx, sy] = paraSvg(ev), u = est.vb[2] / pxW(), tol = Math.max(raio() * 2.2, 14 * u);
+    const { aer, esl } = visiveis(); let best = null, bd = 1e9;
+    esl.forEach((e) => { const [x, y] = proj(e.ap.lat, e.ap.lon), d = Math.hypot(x - sx, y - sy) * 0.8; if (d < tol && d < bd) { bd = d; best = "e:" + e.i + e.n; } });
+    aer.forEach((a) => { const [x, y] = proj(a.lat, a.lon), d = Math.hypot(x - sx, y - sy); if (d < tol && d < bd) { bd = d; best = "a:" + a.icao; } });
+    return best;
+  }
 
   function desenhar() {
     const { aer, esl } = visiveis();
@@ -97,6 +134,7 @@
       h += `<path class="mp-p esc${est.sel === "e:" + e.i + e.n ? " sel" : ""}" data-k="e:${esc(e.i + e.n)}" d="M${(x).toFixed(1)} ${(y - s).toFixed(1)}L${(x + s).toFixed(1)} ${y.toFixed(1)}L${x.toFixed(1)} ${(y + s).toFixed(1)}L${(x - s).toFixed(1)} ${y.toFixed(1)}Z"><title>${esc(e.n)}</title></path>`;
     });
     gp.innerHTML = h;
+    rotular(aer, esl, r);
     // "eu"
     const ge = svg.querySelector("#mp-eu");
     if (est.eu) { const [x, y] = proj(est.eu.lat, est.eu.lon); ge.innerHTML = `<circle class="mp-eu" cx="${x}" cy="${y}" r="${r * 1.3}"/>`; } else ge.innerHTML = "";
@@ -144,9 +182,9 @@
     est.vb = [arr.vb[0] - (dx / r.width) * arr.vb[2], arr.vb[1] - (dy / r.height) * arr.vb[3], arr.vb[2], arr.vb[3]]; limitar();
     svg.setAttribute("viewBox", est.vb.map((n) => n.toFixed(1)).join(" "));
   });
-  const fim = (ev) => { ptrs.delete(ev.pointerId); if (ptrs.size < 2) dist0 = 0; if (moveu) { aplicarVB(); } arr = null; };
+  const fim = (ev) => { const era = ptrs.size; ptrs.delete(ev.pointerId); if (ptrs.size < 2) dist0 = 0; if (moveu) { aplicarVB(); } else if (ev.type === "pointerup" && era === 1) { const k = achar(ev); if (k) selecionar(k, false); } arr = null; };
   svg.addEventListener("pointerup", fim); svg.addEventListener("pointercancel", fim);
-  svg.addEventListener("click", (ev) => { const p = ev.target.closest && ev.target.closest(".mp-p"); if (p && !moveu) selecionar(p.dataset.k, false); });
+  
 
   // ---------- cartão de detalhes ----------
   const dm = (v, pos, neg) => { const a = Math.abs(v); const g = Math.floor(a), m = ((a - g) * 60); return `${g}°${m.toFixed(2).padStart(5, "0")}′ ${v >= 0 ? pos : neg}`; };
@@ -176,7 +214,7 @@
     est.sel = k; let ap;
     if (k.startsWith("a:")) { ap = porIcao[k.slice(2)]; $q("#mp-card").innerHTML = cartaoAer(ap); }
     else { const e = escolas.find((x) => "e:" + x.i + x.n === k); if (!e) return; ap = e.ap; $q("#mp-card").innerHTML = cartaoEsc(e); }
-    if (foco) focar(ap.lat, ap.lon, Math.min(est.vb[2], 120)); else { svg.querySelectorAll(".mp-p").forEach((p) => p.classList.toggle("sel", p.dataset.k === k)); }
+    if (foco) focar(ap.lat, ap.lon, Math.min(est.vb[2], 120)); else { svg.querySelectorAll(".mp-p").forEach((p) => p.classList.toggle("sel", p.dataset.k === k)); desenhar(); }
     const c = $q("#mp-card"); if (window.innerWidth < 900) c.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
   root.addEventListener("click", (ev) => {

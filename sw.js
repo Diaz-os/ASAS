@@ -1,11 +1,12 @@
 // Service worker do "Asas do Brasil": deixa o site funcionar offline.
 // Ao mudar qualquer arquivo do site, aumente VERSAO para os usuários receberem a atualização.
-const VERSAO = "asas-v6-1";
+const VERSAO = "asas-v9-1";
 const ARQUIVOS = [
   "./", "./index.html", "./style.css", "./manifest.json",
   "./dados.js", "./dados2.js", "./dados3.js", "./planos2.js", "./fluxo.js", "./script.js", "./estudo.js",
   "./questoes.js", "./treino.js", "./hangar.js", "./dados-mapa.js", "./mapa.js", "./planejador.js", "./fraseologia.js",
   "./diario.js", "./extras.js", "./pwa.js",
+  "./questoes2.js", "./fraseo-extra.js", "./espaco-extra.js", "./simulado.js", "./ils.js", "./backup.js", "./lateral.js", "./tema.js", "./aulas.js", "./aeronaves.js", "./trafego.js", "./validades.js", "./radiovoz.js", "./pouso.js", "./checklist.js", "./espaco.js", "./decisao.js", "./meteo.js", "./noticias.js",
   "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"
 ];
 self.addEventListener("install", (e) => {

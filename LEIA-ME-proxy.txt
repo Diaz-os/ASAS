@@ -1,0 +1,5 @@
+METAR/TAF ao vivo (opcional)
+1. Crie uma conta gratuita na Cloudflare e um Worker novo.
+2. Cole o conteúdo de worker-proxy.js e publique.
+3. No site, aba "METAR e TAF", cole o endereço do Worker no campo de proxy.
+Sem isso o site funciona normalmente: mostra o link oficial e você cola o texto para decodificar.

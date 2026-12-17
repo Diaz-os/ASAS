@@ -357,4 +357,6 @@
     atual = b.dataset.ferr; montar();
   });
   montar();
+  // permite que outras abas (ex.: Meteorologia) abram o decodificador já preenchido
+  window.HangarMetar = (txt) => { atual = "metar"; montar(); $("#hm-in").value = txt; calcMetar(); };
 })();
